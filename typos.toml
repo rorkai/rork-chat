@@ -8,6 +8,8 @@ extend-exclude = [
 locale = "en-us"
 extend-ignore-re = [
   "\\b[0-9A-F]{24}\\b",
+  "\\.cancelled\\b",
+  "\\b\\w*Cancell\\w*",
 ]
 
 [default.extend-words]
