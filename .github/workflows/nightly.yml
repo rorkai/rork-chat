@@ -1,0 +1,67 @@
+name: Nightly
+
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/nightly.yml
+
+permissions:
+  contents: read
+
+jobs:
+  newest:
+    name: Test on the newest Xcode and iOS
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Select the newest Xcode on the image
+        run: |
+          xcode=$(for app in /Applications/Xcode*.app; do
+            plist="$app/Contents/version.plist"
+            [ -f "$plist" ] || continue
+            version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist")
+            build=$(/usr/libexec/PlistBuddy -c 'Print :ProductBuildVersion' "$plist")
+            case $build in
+            *[a-z]) release=0 ;;
+            *) release=1 ;;
+            esac
+            echo "$version $release $app"
+          done | sort -t ' ' -k1,1V -k2,2n | tail -1 | cut -d ' ' -f 3-)
+          if [ -z "$xcode" ]; then
+            ls /Applications >&2
+            echo "The image has no Xcode in /Applications." >&2
+            exit 1
+          fi
+          echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
+      - name: Show the Xcode version
+        run: xcodebuild -version
+      - name: Boot an iPhone simulator on the newest iOS
+        run: |
+          runtimes=$(xcrun simctl list runtimes available --json)
+          runtime=$(jq -r '[.runtimes[] | select(.platform == "iOS" and (.identifier | test("^com\\.apple\\.CoreSimulator\\.SimRuntime\\.iOS-[0-9-]+$")))] | sort_by([(.version | split(".") | map(tonumber)), (if (.buildversion | test("[a-z]$")) then 0 else 1 end)]) | last | .identifier // empty' <<< "$runtimes")
+          if [ -z "$runtime" ]; then
+            xcrun simctl runtime list
+            echo "The selected Xcode lists no available iOS simulator runtime." >&2
+            exit 1
+          fi
+          device=$(jq -r --arg runtime "$runtime" '[.runtimes[] | select(.identifier == $runtime)] | first | [.supportedDeviceTypes[] | select(.productFamily == "iPhone")] | (map(select(.name == "iPhone 17")) + [last]) | first | .identifier // empty' <<< "$runtimes")
+          udid=$(xcrun simctl create "Nightly iPhone" "$device" "$runtime")
+          echo "Created a $device simulator on $runtime."
+          xcrun simctl bootstatus "$udid" -b
+          echo "DESTINATION=platform=iOS Simulator,id=$udid" >> "$GITHUB_ENV"
+          echo "SIMULATOR=$udid" >> "$GITHUB_ENV"
+      - name: Test
+        run: make test
+      - name: Build the benchmark app
+        run: make benchmark-build
+      - name: Build the demo app
+        run: make demo-build
+      - name: Build the documentation
+        run: make docs
