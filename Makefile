@@ -14,8 +14,14 @@ REVISIONS ?= origin/main..HEAD
 CARGO := cargo
 XTASK_MANIFEST ?= Cargo.toml
 XTASK = $(CARGO) run --quiet --locked --manifest-path "$(XTASK_MANIFEST)" --package xtask --
+BENCHMARK_PROJECT := ios/Benchmark/Benchmark.xcodeproj
+BENCHMARK_DATA := .build/benchmark
+DEMO_PROJECT := ios/Demo/Demo.xcodeproj
+DEMO_DATA := .build/demo
+DEMO_APP := $(DEMO_DATA)/Build/Products/Release-iphonesimulator/RorkChatDemo.app
+SIMULATOR ?= $(NEWEST_IPHONE)
 
-.PHONY: setup format lint check-message check-commits test-check-swift build test docs check-rust check
+.PHONY: setup format lint check-message check-commits test-check-swift build test docs check-rust check benchmark-build demo-build demo
 
 setup:
 	$(SWIFT) build --package-path "$(CHECK_SWIFT_PACKAGE)"
@@ -48,6 +54,17 @@ build:
 test:
 	xcodebuild test -quiet -scheme $(SCHEME) -destination '$(DESTINATION)' -derivedDataPath $(DERIVED_DATA) $(WARNINGS_AS_ERRORS)
 
+benchmark-build:
+	xcodebuild build -quiet -project $(BENCHMARK_PROJECT) -scheme RorkChatBenchmark -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath $(BENCHMARK_DATA)
+
+demo-build:
+	xcodebuild build -quiet -project $(DEMO_PROJECT) -scheme RorkChatDemo -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath $(DEMO_DATA)
+
+demo: demo-build
+	xcrun simctl bootstatus $(SIMULATOR) -b
+	xcrun simctl install $(SIMULATOR) $(DEMO_APP)
+	xcrun simctl launch --terminate-running-process $(SIMULATOR) com.example.RorkChatDemo
+
 docs:
 	xcodebuild docbuild -quiet -scheme $(SCHEME) -destination 'generic/platform=iOS Simulator' -derivedDataPath $(DERIVED_DATA) $(WARNINGS_AS_ERRORS) OTHER_DOCC_FLAGS=--warnings-as-errors
 
@@ -56,4 +73,4 @@ check-rust:
 	$(CARGO) clippy --workspace --all-targets --locked -- -D warnings
 	$(CARGO) test --workspace --locked
 
-check: lint check-rust test-check-swift test docs
+check: lint check-rust test-check-swift test benchmark-build demo-build docs

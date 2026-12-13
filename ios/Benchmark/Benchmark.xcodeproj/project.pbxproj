@@ -1,0 +1,304 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		EA1D283B84F4A5252CD736B5 /* libRorkChat.a in Frameworks */ = {isa = PBXBuildFile; fileRef = EB111EB5B712081B665C7900 /* libRorkChat.a */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0399C9BF30207EB94EF4A5FF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 627C49F00BE342E6A0A847BB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9D6C97A2D3647BFC434CE871;
+			remoteInfo = RorkChat;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		E6C8FAAAD224E616046A368C /* RorkChatBenchmark.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RorkChatBenchmark.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EB111EB5B712081B665C7900 /* libRorkChat.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libRorkChat.a; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		EFDD408164873325FB4D5E32 /* Benchmark */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Benchmark; sourceTree = "<group>"; };
+		F10C25EA0071626B82CEF389 /* RorkChat */ = {isa = PBXFileSystemSynchronizedRootGroup; name = RorkChat; path = ../RorkChat; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		EBD706685E145B7191985187 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EA1D283B84F4A5252CD736B5 /* libRorkChat.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		083F67E62A3C2E7D01DBD438 = {
+			isa = PBXGroup;
+			children = (
+				EFDD408164873325FB4D5E32 /* Benchmark */,
+				F10C25EA0071626B82CEF389 /* RorkChat */,
+				1E642984E7D8E6F9D615A22C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1E642984E7D8E6F9D615A22C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E6C8FAAAD224E616046A368C /* RorkChatBenchmark.app */,
+				EB111EB5B712081B665C7900 /* libRorkChat.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6A0CD96BF7C6A2DFDCFAFC9B /* RorkChatBenchmark */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4EF2C0F12D8812DCBBC60748 /* Build configuration list for PBXNativeTarget "RorkChatBenchmark" */;
+			buildPhases = (
+				E83A77F985D77C36B26CFCE9 /* Sources */,
+				EBD706685E145B7191985187 /* Frameworks */,
+				0CBFF47485FD9A3A04DC4964 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FE9AC635AD1DF9390DCBF1AB /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				EFDD408164873325FB4D5E32 /* Benchmark */,
+			);
+			name = RorkChatBenchmark;
+			productName = RorkChatBenchmark;
+			productReference = E6C8FAAAD224E616046A368C /* RorkChatBenchmark.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9D6C97A2D3647BFC434CE871 /* RorkChat */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 395198DD27CA0D3E739F85E4 /* Build configuration list for PBXNativeTarget "RorkChat" */;
+			buildPhases = (
+				ED2BF7840C1F678C96D795DF /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F10C25EA0071626B82CEF389 /* RorkChat */,
+			);
+			name = RorkChat;
+			productName = RorkChat;
+			productReference = EB111EB5B712081B665C7900 /* libRorkChat.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		627C49F00BE342E6A0A847BB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+			};
+			buildConfigurationList = DA5451F15B92D3644FA92B03 /* Build configuration list for PBXProject "Benchmark" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 083F67E62A3C2E7D01DBD438;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 1E642984E7D8E6F9D615A22C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6A0CD96BF7C6A2DFDCFAFC9B /* RorkChatBenchmark */,
+				9D6C97A2D3647BFC434CE871 /* RorkChat */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0CBFF47485FD9A3A04DC4964 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E83A77F985D77C36B26CFCE9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ED2BF7840C1F678C96D795DF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FE9AC635AD1DF9390DCBF1AB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9D6C97A2D3647BFC434CE871 /* RorkChat */;
+			targetProxy = 0399C9BF30207EB94EF4A5FF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4129592D3ED7F73C78B60137 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_SWIFT_FLAGS = "-package-name RorkChatBenchmark -enable-upcoming-feature ExistentialAny -enable-upcoming-feature InternalImportsByDefault -enable-upcoming-feature MemberImportVisibility";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		98652A0E4C5B8ACB68D85F3A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				OTHER_SWIFT_FLAGS = "-package-name RorkChatBenchmark -enable-upcoming-feature ExistentialAny -enable-upcoming-feature InternalImportsByDefault -enable-upcoming-feature MemberImportVisibility";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		8B032B1C67550FDC9413F0FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.RorkChatBenchmark;
+				PRODUCT_NAME = RorkChatBenchmark;
+			};
+			name = Debug;
+		};
+		4D25D4E790C029AA75055FCE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.RorkChatBenchmark;
+				PRODUCT_NAME = RorkChatBenchmark;
+			};
+			name = Release;
+		};
+		9D27C1FE7C7CA8679A46EDB7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_MODULE_NAME = RorkChat;
+				PRODUCT_NAME = RorkChat;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		245C43915702771B49DAF696 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_MODULE_NAME = RorkChat;
+				PRODUCT_NAME = RorkChat;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		DA5451F15B92D3644FA92B03 /* Build configuration list for PBXProject "Benchmark" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4129592D3ED7F73C78B60137 /* Debug */,
+				98652A0E4C5B8ACB68D85F3A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4EF2C0F12D8812DCBBC60748 /* Build configuration list for PBXNativeTarget "RorkChatBenchmark" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8B032B1C67550FDC9413F0FC /* Debug */,
+				4D25D4E790C029AA75055FCE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		395198DD27CA0D3E739F85E4 /* Build configuration list for PBXNativeTarget "RorkChat" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9D27C1FE7C7CA8679A46EDB7 /* Debug */,
+				245C43915702771B49DAF696 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 627C49F00BE342E6A0A847BB /* Project object */;
+}
