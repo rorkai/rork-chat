@@ -40,7 +40,8 @@ Each dependency costs supply chain risk, an API that can break, build time in ev
 - Its license is compatible with Apache 2.0, such as MIT, BSD or Apache 2.0. A dependency that only tests use never ships in the library, so it may also use a weak copyleft license such as the Eclipse Public License 2.0.
 - Public API never exposes a dependency's types. `InternalImportsByDefault` makes each import internal unless it is marked otherwise.
 - The library depends on other packages through a semantic version range, so apps can resolve them next to their own dependencies.
-- Tools that only maintainers run live in the `xtask` crate and the `ios/CheckSwift` package, and their lockfiles pin exact versions. Rust comes from `rust-toolchain.toml` and Swift from Xcode.
+- Tools that only maintainers run live in the `xtask` crate and the `ios/CheckSwift` package, and their lockfiles pin exact versions.
+- Command-line tools that the checks run, such as typos, are pinned in `mise.toml`, and `mise.lock` records the checksum of each download. A new tool or version changes both files in one pull request, because CI installs in locked mode and fails on a tool or platform that the lockfile lacks. Rust comes from `rust-toolchain.toml` and Swift from Xcode instead.
 
 `RorkChat` has no dependencies. Support for showing Markdown through rork-markdown belongs in a second product of this package, not in `RorkChat`, so apps that do not show Markdown never fetch it. The checks parse what they read with maintained parsers. The `xtask` crate depends on comrak for Markdown and on the lexer of the Rust compiler, which ra-ap-rustc_lexer publishes, for Rust. The `ios/CheckSwift` package depends on swift-syntax for Swift. None of them ship to apps that use the library.
 

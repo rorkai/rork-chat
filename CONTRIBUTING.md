@@ -6,15 +6,17 @@ Thank you for helping. The library is in early development, so open an issue bef
 
 You need a Mac with Xcode 27.2 and an iOS 26 or later simulator runtime. CI lints with Xcode 27.2. swift-format ships with Xcode and its output can change between versions, so format with the same Xcode.
 
+The spelling check runs typos, which comes from [mise](https://mise.jdx.dev). `mise.toml` names its version, and `mise.lock` records the checksum of each download. Install mise 2026.11.14 or later. If you change `mise.toml`, run `mise lock` and commit both files.
+
 The checks of commit messages, pull requests, Markdown prose and Rust comments live in the `xtask` crate and run as `cargo xtask <command>`. They need rustup. The first time Cargo runs, rustup installs the toolchain that `rust-toolchain.toml` pins. The checks of Swift comments and documentation live in the Swift package in `ios/CheckSwift`, because they parse Swift with swift-syntax.
 
-Clone the repository and run `make setup` once. It builds the checks and sets Git's `core.hooksPath` to `.githooks`. From then on, every commit lints the files as they are staged, not as they are in the working tree, and checks the commit message. Every push checks the message of each commit it sends, because a message cannot change after the push without a force-push.
+Clone the repository, read `mise.toml`, and run `make setup` once. It installs the tools that `mise.toml` lists, then builds the checks and sets Git's `core.hooksPath` to `.githooks`. From then on, every commit lints the files as they are staged, not as they are in the working tree, and checks the commit message. Every push checks the message of each commit it sends, because a message cannot change after the push without a force-push.
 
 | Command | What it does |
 | --- | --- |
 | `make format` | Formats the Swift sources in place. |
-| `make lint` | Runs swift-format, then checks comments and documentation in Swift and Rust, and Markdown prose. |
-| `make check-commits` | Checks the message of each commit on the branch that is not on `main`. |
+| `make lint` | Runs swift-format, then checks comments and documentation in Swift and Rust, Markdown prose and spelling. |
+| `make check-commits` | Checks the message and its spelling for each commit on the branch that is not on `main`. |
 | `make test-check-swift` | Runs the tests of the Swift checks in `ios/CheckSwift`. |
 | `make check-rust` | Checks the formatting of the `xtask` crate and runs Clippy and its tests. |
 | `make build` | Builds the package for the iOS simulator. |

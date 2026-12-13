@@ -40,6 +40,8 @@ Some shapes turn sentences into notes that the reader has to rebuild, so they st
 
 The README is the one exception to the rule on bold. Its list of goals opens each item with a short bold phrase, as READMEs on GitHub often do, and the prose check allows that in a README list item only.
 
+Write in US English. That holds for everything in the repository, from identifiers and doc comments to documents, commit messages, pull requests and review replies. `make lint`, the commit hooks and CI run typos with its US English locale. It rejects British spellings.
+
 `make lint` and the pull request check reject semicolons, dashes, bold lead-ins and label pairs. They parse the Markdown and read only the text a reader sees, so code, link destinations and HTML never trip them. Someone else's words keep their own punctuation when you put them in quotation marks or a block quote. Whether a sentence reads well in one pass is for the author and the reviewer.
 
 ## Doc comments
@@ -82,7 +84,7 @@ An error description, a precondition message or a log line names what failed, th
 [CONTRIBUTING.md](../CONTRIBUTING.md) gives the shape of commits and pull requests. These rules cover how they read.
 
 - Open with the outcome and the number that measures it, such as "Loading 100 older rows moves the visible text by 0 pt instead of 14 pt on an iPhone 17 simulator."
-- Write in English on GitHub.
+- Write in US English on GitHub.
 - The work is the author's. Never write that someone asked for a change, that an agent acted on someone's behalf, or what was said in a private conversation, and never add a line that credits a tool or a model. Describe the task, the code and the result.
 - Leave out what the reader would not miss, such as the steps you tried along the way or a list of every command you ran.
 - Answer a review finding in one or two sentences. Say what you changed and in which commit, or why you did not change it.

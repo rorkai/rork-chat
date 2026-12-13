@@ -19,7 +19,7 @@ Use invented names such as `example.com` and Acme, and name the company only as 
 
 ## Before you change anything
 
-Run `make setup` once after cloning. It points Git at the hooks in `.githooks` and builds the checks in `xtask` and `ios/CheckSwift`. `make check` runs the same lint, builds, tests and documentation build as CI, with the iOS tests on one simulator. CI also checks each pull request's title and description, and the message of each of its commits. [CONTRIBUTING.md](CONTRIBUTING.md) lists the other commands.
+Run `make setup` once after cloning. It installs the tools that `mise.toml` pins, points Git at the hooks in `.githooks` and builds the checks in `xtask` and `ios/CheckSwift`. `make check` runs the same lint, builds, tests and documentation build as CI, with the iOS tests on one simulator. CI also checks each pull request's title and description, and the message of each of its commits. [CONTRIBUTING.md](CONTRIBUTING.md) lists the other commands.
 
 Read the documents that cover your change before you edit.
 
@@ -37,6 +37,7 @@ The [pull-request](.agents/skills/pull-request/SKILL.md) skill takes a change fr
 - Fix the cause, not the place where the symptom showed up. Nearby code is not a specification, so do not copy a workaround because it is already there.
 - Prove a change on its real surface before you open its pull request. That surface is the demo app on a simulator, the probe or the benchmark, as [docs/Testing.md](docs/Testing.md) explains. Add a test only when it fails without your change or covers logic nobody can check by reading it.
 - Write no `//` or `/* */` comments in Swift or Rust. A reason a caller needs goes in a doc comment, and the history of a change goes in its commit message. The one exception is a `// SAFETY:` comment directly above the `unsafe` Rust code it justifies. `make lint` enforces the rule.
+- Write everything in US English, from code and doc comments to documents, commit messages, pull request text and review replies. `make lint`, the hooks and CI check the spelling with typos.
 - Write every text for a reader who has none of your context. The work is the author's, so never write that someone asked for it, that an agent acted for someone, or what was said in a private conversation, and never credit a tool or a model.
 - Never bypass a hook with `--no-verify`, and never merge a pull request. A maintainer merges it with a merge commit, which takes the pull request's title and description.
 - Every commit on a branch lands in `main` as it is, so each one stands on its own. It has a Conventional Commits subject, a message that explains why, and nothing internal. Once review starts, never rewrite the branch's commits or force-push it.
@@ -45,7 +46,7 @@ The [pull-request](.agents/skills/pull-request/SKILL.md) skill takes a change fr
 
 ## Review guidelines
 
-`codex review` reads this file when it reviews a branch, as the [pull-request](.agents/skills/pull-request/SKILL.md) skill describes. Judge a change against these rules. The checks in `xtask` and `ios/CheckSwift` and swift-format already check formatting, `//` and `/* */` comments in Swift and Rust, missing doc comments on public API and the punctuation rules of [docs/Writing.md](docs/Writing.md), so leave those to CI.
+`codex review` reads this file when it reviews a branch, as the [pull-request](.agents/skills/pull-request/SKILL.md) skill describes. Judge a change against these rules. Leave to CI what swift-format, typos and the checks in `xtask` and `ios/CheckSwift` already cover. They check formatting, `//` and `/* */` comments in Swift and Rust, missing doc comments on public API, US spelling and the punctuation rules of [docs/Writing.md](docs/Writing.md).
 
 ### Prose
 

@@ -14,6 +14,7 @@ REVISIONS ?= origin/main..HEAD
 CARGO := cargo
 XTASK_MANIFEST ?= Cargo.toml
 XTASK = $(CARGO) run --quiet --locked --manifest-path "$(XTASK_MANIFEST)" --package xtask --
+TYPOS := mise exec -- typos
 BENCHMARK_PROJECT := ios/Benchmark/Benchmark.xcodeproj
 BENCHMARK_DATA := .build/benchmark
 DEMO_PROJECT := ios/Demo/Demo.xcodeproj
@@ -24,6 +25,7 @@ SIMULATOR ?= $(NEWEST_IPHONE)
 .PHONY: setup format lint check-message check-commits test-check-swift build test docs check-rust check benchmark-build demo-build demo
 
 setup:
+	mise install
 	$(SWIFT) build --package-path "$(CHECK_SWIFT_PACKAGE)"
 	$(CARGO) build --locked --package xtask
 	git config core.hooksPath .githooks
@@ -38,12 +40,15 @@ lint:
 	$(XTASK) doc-comments "$$documentation" && exit $$swift
 	$(XTASK) rust-source --root "$(ROOT)"
 	$(XTASK) markdown --root "$(ROOT)"
+	$(TYPOS) --config "$(ROOT)/typos.toml" "$(ROOT)"
 
 check-message:
 	$(XTASK) commit-message "$(MESSAGE)"
+	sed '/^# -\{24\} >8 -\{24\}$$/,$$d' "$(MESSAGE)" | git stripspace --strip-comments | $(TYPOS) --config typos.toml -
 
 check-commits:
 	$(XTASK) commits $(REVISIONS)
+	git log --format=%B $(REVISIONS) | $(TYPOS) --config typos.toml -
 
 test-check-swift:
 	$(SWIFT) test --package-path "$(CHECK_SWIFT_PACKAGE)"
