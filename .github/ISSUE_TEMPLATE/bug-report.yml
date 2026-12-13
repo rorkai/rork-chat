@@ -1,0 +1,42 @@
+name: Bug report
+description: A transcript scrolls, sizes, follows or behaves wrong.
+labels:
+  - bug
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Scenario
+      description: The smallest set of rows and steps that shows the problem, such as what loads, grows or scrolls and where the reader is. Write neutral sample content instead of pasting private messages.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What you expected and what happened
+      description: A screen recording helps most.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: iOS version and device
+      placeholder: iOS 26.5 on an iPhone 17 simulator
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Library version or commit
+  - type: checkboxes
+    id: conditions
+    attributes:
+      label: Conditions that apply
+      options:
+        - label: The SwiftUI API, not the UIKit API
+        - label: Dark appearance
+        - label: A text size other than the default
+        - label: Bold Text, Increase Contrast, Reduce Motion or VoiceOver
+        - label: A reply that streams in while the transcript shows it
+        - label: The keyboard is up or moving
+        - label: Right-to-left layout
