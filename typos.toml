@@ -1,5 +1,9 @@
 [files]
-extend-exclude = ["*.pbxproj"]
+ignore-hidden = false
+extend-exclude = [".git/", "*.pbxproj"]
 
 [default]
 locale = "en-us"
+
+[default.extend-words]
+udid = "udid"
