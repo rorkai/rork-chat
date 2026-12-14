@@ -40,15 +40,15 @@ lint:
 	$(XTASK) doc-comments "$$documentation" && exit $$swift
 	$(XTASK) rust-source --root "$(ROOT)"
 	$(XTASK) markdown --root "$(ROOT)"
-	$(TYPOS) --config "$(ROOT)/typos.toml" "$(ROOT)"
+	$(TYPOS) --config "$(ROOT)/.typos.toml" "$(ROOT)"
 
 check-message:
 	$(XTASK) commit-message "$(MESSAGE)"
-	sed '/^# -\{24\} >8 -\{24\}$$/,$$d' "$(MESSAGE)" | git stripspace --strip-comments | $(TYPOS) --config typos.toml -
+	sed '/^# -\{24\} >8 -\{24\}$$/,$$d' "$(MESSAGE)" | git stripspace --strip-comments | $(TYPOS) --config .typos.toml -
 
 check-commits:
 	$(XTASK) commits $(REVISIONS)
-	git log --format=%B $(REVISIONS) | $(TYPOS) --config typos.toml -
+	git log --format=%B $(REVISIONS) | $(TYPOS) --config .typos.toml -
 
 test-check-swift:
 	$(SWIFT) test --package-path "$(CHECK_SWIFT_PACKAGE)"

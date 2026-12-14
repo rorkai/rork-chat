@@ -43,6 +43,6 @@ jobs:
           PULL_REQUEST_BODY: ${{ github.event.pull_request.body }}
         run: |
           cargo xtask pull-request
-          printf '%s\n\n%s\n' "$PULL_REQUEST_TITLE" "$PULL_REQUEST_BODY" | mise exec -- typos --config typos.toml -
+          printf '%s\n\n%s\n' "$PULL_REQUEST_TITLE" "$PULL_REQUEST_BODY" | mise exec -- typos --config .typos.toml -
       - name: Check the commit messages
         run: make -s check-commits REVISIONS="$COMMITS"
