@@ -1,0 +1,64 @@
+[files]
+ignore-hidden = false
+extend-exclude = [
+  ".git",
+]
+
+[default]
+locale = "en-us"
+extend-ignore-re = [
+  "\\b[0-9A-F]{24}\\b",
+  "\\.cancelled\\b",
+  "\\b\\w*Cancell\\w*",
+]
+
+[default.extend-words]
+amongst = "among"
+analogue = "analog"
+authoriser = "authorizer"
+cancellable = "cancelable"
+cancelled = "canceled"
+cancelling = "canceling"
+catalogue = "catalog"
+catalogues = "catalogs"
+colourise = "colorize"
+colourised = "colorized"
+deserialisation = "deserialization"
+deserialise = "deserialize"
+deserialised = "deserialized"
+deserialiser = "deserializer"
+deserialises = "deserializes"
+deserialising = "deserializing"
+finaliser = "finalizer"
+grey = "gray"
+greyed = "grayed"
+greys = "grays"
+greyscale = "grayscale"
+initialiser = "initializer"
+initialisers = "initializers"
+learnt = "learned"
+memoisation = "memoization"
+memoise = "memoize"
+memoised = "memoized"
+parameterise = "parameterize"
+parameterised = "parameterized"
+programme = "program"
+programmes = "programs"
+reinitialise = "reinitialize"
+reinitialised = "reinitialized"
+serialisable = "serializable"
+serialiser = "serializer"
+serialisers = "serializers"
+spelt = "spelled"
+tokenisation = "tokenization"
+tokenise = "tokenize"
+tokenised = "tokenized"
+tokeniser = "tokenizer"
+udid = "udid"
+uninitialised = "uninitialized"
+unmarshalled = "unmarshaled"
+unmarshalling = "unmarshaling"
+virtualise = "virtualize"
+virtualised = "virtualized"
+visualiser = "visualizer"
+whilst = "while"

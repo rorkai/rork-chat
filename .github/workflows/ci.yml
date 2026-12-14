@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: xcode-27
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Restore the Swift checks
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ios/CheckSwift/.build
+          key: check-swift-xcode-27.2-${{ hashFiles('ios/CheckSwift/Package.swift', 'ios/CheckSwift/Package.resolved', 'ios/CheckSwift/Sources/**', 'ios/CheckSwift/Tests/**') }}
+          restore-keys: check-swift-xcode-27.2-
+      - name: Show the Xcode version
+        run: xcodebuild -version
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      - name: Install the tools that mise.toml pins
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          version: 2026.11.14
+      - name: Lint
+        run: make lint
+      - name: Test the Swift checks
+        run: make test-check-swift
+
+  rust:
+    name: Rust
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      - name: Check the repository checks
+        run: make check-rust
+
+  test:
+    name: Test on iOS ${{ matrix.ios }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-26
+            xcode: "26.6"
+            ios: "26.5"
+          - runner: xcode-27
+            xcode: "27.2"
+            ios: "27.2"
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
+      IOS: ${{ matrix.ios }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Show the Xcode version
+        run: xcodebuild -version
+      - name: Boot the iPhone 17 simulator
+        run: |
+          runtime="com.apple.CoreSimulator.SimRuntime.iOS-${IOS//./-}"
+          until udid=$(xcrun simctl list devices available --json | jq -r --arg runtime "$runtime" '[.devices[$runtime][]? | select(.name == "iPhone 17")][0].udid // empty') && [ -n "$udid" ]; do
+            if [ "$SECONDS" -ge 300 ]; then
+              xcrun simctl runtime list
+              echo "No iPhone 17 simulator on iOS $IOS was listed within $SECONDS seconds." >&2
+              exit 1
+            fi
+            sleep 10
+          done
+          echo "The iPhone 17 simulator on iOS $IOS was listed after $SECONDS seconds."
+          xcrun simctl bootstatus "$udid" -b
+          echo "The iPhone 17 simulator on iOS $IOS finished booting after $SECONDS seconds."
+          echo "DESTINATION=platform=iOS Simulator,id=$udid" >> "$GITHUB_ENV"
+          echo "SIMULATOR=$udid" >> "$GITHUB_ENV"
+      - name: Test
+        run: make test
+      - name: Build the benchmark app
+        run: make benchmark-build
+      - name: Build the demo app
+        run: make demo-build
+      - name: Build the documentation
+        run: make docs

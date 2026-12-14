@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+snapshot=$(mktemp -d)
+trap 'rm -rf "$snapshot"' EXIT
+git checkout-index --all --prefix="$snapshot/"
+CARGO_TARGET_DIR="$PWD/target" make -s -f "$snapshot/Makefile" check-message MESSAGE="$1" XTASK_MANIFEST="$snapshot/Cargo.toml"
